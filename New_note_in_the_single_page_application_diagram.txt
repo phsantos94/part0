@@ -1,0 +1,16 @@
+sequenceDiagram
+    autonumber
+    participant U as Usuário
+    participant SPA as Aplicação (SPA)
+    participant API as REST API
+    participant DB as Banco de Dados
+
+    U->>SPA: Clica em "Criar nova nota"
+    SPA->>SPA: Exibe formulário sem recarregar a página
+    U->>SPA: Preenche a nota e envia o formulário
+    SPA->>API: Envia requisição POST /notas<br>com os dados da nova nota
+    API->>DB: Grava a nova nota no banco
+    DB-->>API: Retorna confirmação
+    API-->>SPA: Retorna nota criada (JSON)
+    SPA->>SPA: Atualiza a interface, adicionando a nova nota<br>sem recarregar a página
+    SPA-->>U: Exibe a nova nota na lista
